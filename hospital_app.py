@@ -5,9 +5,12 @@ import pickle
 import os
 
 st.set_page_config(
-    page_title="Smart Hospital Patient Navigator by Mr. Halip", page_icon="🏥", layout="wide"
+    page_title="Smart Hospital Patient Navigator by Mr. Halip",
+    page_icon="🏥",
+    layout="wide",
 )
 
+# ini bagian style css nya
 st.markdown(
     """
 <style>
@@ -41,7 +44,10 @@ div[data-testid="stCheckbox"] label {
 
 
 @st.cache_resource
+
+# === Code Here ===
 def load_model():
+    # rb is read binary mode
     with open("hospital_model_by_halip26.pkl", "rb") as f:
         return pickle.load(f)
 
@@ -293,6 +299,8 @@ with st.form("triage_form"):
 
 # ── Result ────────────────────────────────────────────────────────────────────
 if submitted:
+
+    # === Code Here ===
     patient = pd.DataFrame(
         [
             {
@@ -318,6 +326,7 @@ if submitted:
         ]
     )
 
+    # Scale the features
     patient_scaled = patient.copy()
     patient_scaled[cols_to_scale] = scaler.transform(patient[cols_to_scale])
 
